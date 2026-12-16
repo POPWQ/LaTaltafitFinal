@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract all parts
         run: |
-          unzip -o Part1_Game_Ultimate.zip -d project
+          unzip -o Part1_Game_Ultimate_Fixed.zip -d project
           unzip -o Part2_Adam_HQ.zip -d project
           unzip -o Part3_Ghost_HQ.zip -d project
       - uses: actions/setup-java@v5

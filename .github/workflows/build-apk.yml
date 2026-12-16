@@ -1,0 +1,28 @@
+name: Build LaTaltafit Final APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract all parts
+        run: |
+          unzip -o Part1_Game_Ultimate.zip -d project
+          unzip -o Part2_Adam_HQ.zip -d project
+          unzip -o Part3_Ghost_HQ.zip -d project
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build Debug APK
+        working-directory: project
+        run: gradle assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaTaltafit-Final-APK
+          path: project/app/build/outputs/apk/debug/*.apk
